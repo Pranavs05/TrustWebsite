@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}About Us | {{ trust.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1>About Us</h1>
+    <p>Learn about our mission, legal registration, and commitment to transparent charitable work.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="card-grid">
+      <article class="card">
+        <h3>Our Mission</h3>
+        <p>
+          We strive to build a society where people have access to education, healthcare, employment,
+          and self-reliance so they can realize their full potential.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Our Vision</h3>
+        <p>
+          A compassionate, sustainable community where every person—especially those with disabilities
+          and underserved backgrounds—receives dignity, opportunity, and support.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Why Us</h3>
+        <p>
+          We work with full heart and care for our people. From food drives to healthcare and employment
+          programs, we deliver lifesaving results with transparency and accountability.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: #fff;">
+  <div class="container">
+    <div class="section-title">
+      <h2>Trust Registration & Transparency</h2>
+      <p>Mandatory disclosure for donors, partners, and regulatory compliance.</p>
+    </div>
+    <div class="transparency-box">
+      <h3>Official Trust Details</h3>
+      <ul class="transparency-list">
+        <li><strong>Trust Name:</strong> {{ trust.name }}</li>
+        <li><strong>Registration Number:</strong> {{ trust.registration_number }}</li>
+        <li><strong>Governing Act:</strong> {{ trust.registration_act }}</li>
+        <li><strong>Year Established:</strong> {{ trust.established }}</li>
+        <li><strong>Registered Address:</strong> {{ trust.address }}</li>
+        <li><strong>Contact Email:</strong> {{ trust.email }}</li>
+        <li><strong>Contact Phone:</strong> {{ trust.phone }}</li>
+      </ul>
+      <p style="margin: 1rem 0 0; color: var(--color-muted); font-size: 0.95rem;">
+        Update the registration number in <code>config.py</code> with your official certificate details.
+        Annual reports, audit summaries, and utilization statements can be linked here as they become available.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-banner">
+      <h2>See the Difference We Make</h2>
+      <p>Explore measurable outcomes from our community programs and outreach initiatives.</p>
+      <p style="margin-top: 1.25rem;">
+        <a href="/impact" class="btn-accent">View Our Impact</a>
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

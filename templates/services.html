@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Our Services | {{ trust.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1>Our Services</h1>
+    <p>Essential support programs that empower lives across healthcare, education, employment, and community development.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="card-grid">
+      <article class="card">
+        <h3>Donation Drives & Food Assistance</h3>
+        <p>We organize donation campaigns and distribute nutritious meals to underprivileged individuals and families in need.</p>
+      </article>
+      <article class="card">
+        <h3>Healthcare Initiatives</h3>
+        <p>Medical camps, affordable treatments, and senior citizen health checkups for underserved communities.</p>
+      </article>
+      <article class="card">
+        <h3>Employment Programs</h3>
+        <p>Skill development, job placement support, and entrepreneurship training for sustainable livelihoods.</p>
+      </article>
+      <article class="card">
+        <h3>Community Development</h3>
+        <p>Sanitation drives, water conservation, and rural infrastructure improvement for lasting change.</p>
+      </article>
+    </div>
+    <p style="text-align: center; margin-top: 2rem;">
+      <a href="/donation" class="btn-accent">Donate Now</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

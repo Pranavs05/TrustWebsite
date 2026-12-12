@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Our Impact | {{ trust.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1>Our Impact</h1>
+    <p>Measurable outcomes from our programs supporting women, workers, and underserved communities in Mumbai.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="stats-grid">
+      {% for stat in impact_stats %}
+      <div class="stat-card">
+        <div class="value">{{ stat.value }}</div>
+        <div class="label">{{ stat.label }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: #fff;">
+  <div class="container">
+    <div class="section-title">
+      <h2>Program Highlights</h2>
+      <p>Real stories from our donation drives, food assistance, and community development work.</p>
+    </div>
+
+    <article class="impact-item">
+      <img src="{{ url_for('static', filename='im1.jpeg') }}" alt="Donation drive for women">
+      <div class="content">
+        <h3>Donation Drive for Women</h3>
+        <p>Supported 25+ women with essential supplies, hygiene kits, and care packages during a dedicated outreach drive.</p>
+      </div>
+    </article>
+
+    <article class="impact-item">
+      <img src="{{ url_for('static', filename='im2.jpeg') }}" alt="Food and garment distribution">
+      <div class="content">
+        <h3>Food & Garment Distribution</h3>
+        <p>Distributed nutritious meals and clothing to local workers, ensuring dignity and immediate relief for families in need.</p>
+      </div>
+    </article>
+
+    <article class="impact-item">
+      <img src="{{ url_for('static', filename='img4.jpg') }}" alt="Healthcare and community support">
+      <div class="content">
+        <h3>Healthcare & Community Support</h3>
+        <p>Expanding access to medical camps, senior citizen checkups, and preventive healthcare in underserved neighborhoods.</p>
+      </div>
+    </article>
+
+    <article class="impact-item">
+      <img src="{{ url_for('static', filename='img5.jpg') }}" alt="Sustainability initiatives">
+      <div class="content">
+        <h3>Sustainability Initiatives</h3>
+        <p>Promoting recycling, green procurement, and long-term environmental responsibility across our charitable operations.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="card-grid">
+      <article class="card">
+        <h3>Who We Serve</h3>
+        <p>Persons with disabilities, women in need, daily wage workers, and underserved families across Mumbai.</p>
+      </article>
+      <article class="card">
+        <h3>How We Measure Success</h3>
+        <p>People reached, meals served, supplies distributed, and follow-up support provided after each program.</p>
+      </article>
+      <article class="card">
+        <h3>What's Next</h3>
+        <p>Scaling healthcare camps, employment training, and renewable-energy partnerships for lasting community change.</p>
+      </article>
+    </div>
+    <p style="text-align: center; margin-top: 2rem;">
+      <a href="/donation" class="btn-accent">Support Our Work</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

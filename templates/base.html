@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ trust.name }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="/" class="logo">
+          <img src="{{ url_for('static', filename='logo_dbs.svg') }}" alt="{{ trust.name }} Logo">
+          <span class="brand-text">
+            <span class="name">{{ trust.name | upper }}</span>
+            <span class="motto">{{ trust.motto }}</span>
+          </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" onclick="toggleNav()">☰</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/" class="{% if active_page == 'home' %}active{% endif %}">Home</a></li>
+          <li><a href="/about" class="{% if active_page == 'about' %}active{% endif %}">About Us</a></li>
+          <li><a href="/impact" class="{% if active_page == 'impact' %}active{% endif %}">Our Impact</a></li>
+          <li><a href="/services" class="{% if active_page == 'services' %}active{% endif %}">Services</a></li>
+          <li><a href="/contact" class="{% if active_page == 'contact' %}active{% endif %}">Contact</a></li>
+          <li><a href="/donation" class="donate-now">Donate Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>{{ trust.name }}</h4>
+          <p>{{ trust.motto }}</p>
+          <p style="margin-top: 1rem;">{{ trust.address }}</p>
+          <p>Registration: {{ trust.registration_number }}</p>
+        </div>
+        <div>
+          <h4>Transparency</h4>
+          <ul class="footer-links">
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/impact">Our Impact</a></li>
+            <li><a href="/services">Programs & Services</a></li>
+            <li><a href="/donation">Donate</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li><a href="/contact">Contact Form</a></li>
+            <li>{{ trust.email }}</li>
+            <li>{{ trust.phone }}</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © {{ trust.established }}–{{ current_year }} {{ trust.name }}. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+  </script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

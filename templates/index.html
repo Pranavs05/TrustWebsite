@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Home | {{ trust.name }}{% endblock %}
+
+{% block content %}
+<section class="carousel-container">
+  <div class="carousel" id="carousel">
+    <img src="{{ url_for('static', filename='im1.jpeg') }}" class="carousel-image" alt="Community outreach event">
+    <img src="{{ url_for('static', filename='im2.jpeg') }}" class="carousel-image" alt="Food and garment distribution">
+    <img src="{{ url_for('static', filename='img6.jpg') }}" class="carousel-image" alt="Trust community program">
+    <img src="{{ url_for('static', filename='img4.jpg') }}" class="carousel-image" alt="Charitable initiative">
+    <img src="{{ url_for('static', filename='img5.jpg') }}" class="carousel-image" alt="Volunteer support drive">
+  </div>
+  <button class="carousel-btn prev" type="button" onclick="prevSlide()">&#10094;</button>
+  <button class="carousel-btn next" type="button" onclick="nextSlide()">&#10095;</button>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Events & Highlights</h2>
+      <p>We regularly organize community initiatives that bring people together and deliver meaningful support where it is needed most.</p>
+    </div>
+    <div class="card-grid">
+      <article class="card">
+        <h3>Donation Drive for Women</h3>
+        <p>Organized a donation drive supporting 25+ women with essential supplies and care.</p>
+      </article>
+      <article class="card">
+        <h3>Food & Garment Distribution</h3>
+        <p>Provided nutritious meals and clothing to local workers, distributed personally by our team.</p>
+      </article>
+      <article class="card">
+        <h3>Community Outreach</h3>
+        <p>Building long-term support for underserved families through healthcare, education, and employment programs.</p>
+      </article>
+    </div>
+    <p style="text-align: center; margin-top: 2rem;">
+      <a href="/impact" class="btn-primary">See Our Impact</a>
+    </p>
+  </div>
+</section>
+
+<section class="section" style="background: #fff;">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Sustainability Commitment</h2>
+      <p>
+        Established in {{ trust.established }}, we serve persons with disabilities and underserved communities
+        with a clear focus on sustainability, circular practices, and socially responsible partnerships.
+      </p>
+    </div>
+    <p style="max-width: 760px; margin: 0 auto; color: var(--color-muted); text-align: center;">
+      We promote the recycling of paper, plastic, and glass into high-quality products, champion green procurement,
+      and aim to collaborate with renewable energy leaders to fund verified carbon projects—protecting forests,
+      expanding wind and solar, and scaling greener methods for goods production.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-banner">
+      <h2>Support Our Mission</h2>
+      <p>Your contribution helps us expand healthcare, education, and community development programs.</p>
+      <p style="margin-top: 1.25rem;">
+        <a href="/donation" class="btn-accent">Donate Now</a>
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  let currentIndex = 0;
+
+  function showSlide(index) {
+    const carousel = document.getElementById("carousel");
+    const totalSlides = document.querySelectorAll(".carousel-image").length;
+    if (index >= totalSlides) currentIndex = 0;
+    else if (index < 0) currentIndex = totalSlides - 1;
+    else currentIndex = index;
+
+    carousel.style.transform = `translateX(${-currentIndex * 100}%)`;
+  }
+
+  function nextSlide() { showSlide(currentIndex + 1); }
+  function prevSlide() { showSlide(currentIndex - 1); }
+
+  setInterval(nextSlide, 5000);
+  showSlide(0);
+</script>
+{% endblock %}

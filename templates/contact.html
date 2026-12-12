@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us | {{ trust.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1>Contact Us</h1>
+    <p>Reach out for partnerships, volunteer opportunities, donations, or general inquiries.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-layout">
+    <div class="contact-info">
+      <div class="info-block">
+        <h3>Registered Office</h3>
+        <p>{{ trust.address }}</p>
+      </div>
+      <div class="info-block">
+        <h3>Trust Details</h3>
+        <p><strong>{{ trust.name }}</strong></p>
+        <p>Registration: {{ trust.registration_number }}</p>
+        <p>Email: {{ trust.email }}</p>
+        <p>Phone: {{ trust.phone }}</p>
+      </div>
+      <div class="info-block">
+        <h3>Office Hours</h3>
+        <p>Monday – Saturday: 10:00 AM – 6:00 PM</p>
+        <p>Sunday: Closed</p>
+      </div>
+    </div>
+
+    <form class="contact-form" id="contactForm">
+      <h3 style="margin-top: 0;">Send a Message</h3>
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" rows="6" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+      <p id="responseMessage" class="form-message"></p>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const data = {};
+    formData.forEach((value, key) => { data[key] = value; });
+
+    fetch('/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(result => {
+      const messageEl = document.getElementById('responseMessage');
+      messageEl.innerText = result.message;
+      messageEl.className = 'form-message ' + (result.success ? 'success' : 'error');
+      if (result.success) this.reset();
+    })
+    .catch(() => {
+      const messageEl = document.getElementById('responseMessage');
+      messageEl.innerText = 'Something went wrong. Please try again later.';
+      messageEl.className = 'form-message error';
+    });
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,4 @@
+wordpress/.env
+wordpress/wp_data/
+wordpress/db_data/
+node_modules\n.env\n__pycache__\n.venv
