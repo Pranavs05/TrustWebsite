@@ -1,5 +1,15 @@
-wordpress/.env
-wordpress/wp_data/
-wordpress/db_data/
-node_modules\n.env\n__pycache__\n.venv
-node_modules\n.env\n__pycache__\n.venv
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Environment variables
+.env
+.env.*
+
+# Backups
+static/backup_originals/
