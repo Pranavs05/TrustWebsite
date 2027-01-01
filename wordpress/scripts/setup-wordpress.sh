@@ -45,7 +45,7 @@ fi
 echo "Importing media from Flask static folder..."
 for file in /var/www/static-source/im1.jpeg /var/www/static-source/im2.jpeg \
   /var/www/static-source/img4.jpg /var/www/static-source/img5.jpg \
-  /var/www/static-source/img6.jpg /var/www/static-source/images2.jpg \
+  /var/www/static-source/img6.jpg /var/www/static-source/upi_qr_code.png \
   /var/www/static-source/logo_dbs.svg; do
   if [ -f "$file" ]; then
     wp media import "$file" --allow-root || true
