@@ -103,7 +103,7 @@ wp menu location assign "$MENU_ID" primary --allow-root 2>/dev/null || \
 wp rewrite structure '/%postname%/' --allow-root
 wp rewrite flush --allow-root
 
-wp option update blogdescription "Together today for a better Tomorrow" --allow-root
+wp option update blogdescription "Together Today For A Better Tomorrow" --allow-root
 
 echo ""
 echo "WordPress setup complete."

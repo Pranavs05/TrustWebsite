@@ -1,7 +1,7 @@
 """Site-wide trust and transparency details."""
 
 TRUST_NAME = "Dr. Digambar Baburao Shirke Charitable Trust"
-TRUST_MOTTO = "Together today for a better Tomorrow"
+TRUST_MOTTO = "Together Today For A Better Tomorrow"
 TRUST_ESTABLISHED = "2024"
 
 TRUST_REGISTRATION_NUMBER = "E-0038603 (GBR)"
